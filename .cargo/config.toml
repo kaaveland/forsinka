@@ -1,0 +1,7 @@
+[registry]
+# Supply-chain cooldown: don't resolve crate versions published less than 7 days ago
+# (stable since Rust 1.100).
+global-min-publish-age = "7 days"
+
+[resolver]
+incompatible-publish-age = "deny"

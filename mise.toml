@@ -1,6 +1,6 @@
 [tools]
-rust = "1.90.0"
-duckdb = "1.4.1"
+rust = "1.100.1"
+duckdb = "2.0.1"
 
 [tasks.fetch-example]
 description = "Place example data files in the data/ directory"
@@ -12,3 +12,6 @@ curl https://kaaveland-bus-eta-data.hel1.your-objectstorage.com/stops.parquet -o
 [tasks.dev-static]
 description = "Start forsinka on example-data"
 run = "if ! [ -r data/example.json ]; then mise run fetch-example; fi; cargo run --release serve -s data/example.json --parquet-root data/"
+
+[settings]
+minimum_release_age = "7d"

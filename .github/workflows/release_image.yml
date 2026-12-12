@@ -73,8 +73,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Set up Rust toolchain for ${{ matrix.target.toolchain }}
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: 1.100.1
           targets: ${{ matrix.target.toolchain }}
       - uses: Swatinem/rust-cache@v2
         with:

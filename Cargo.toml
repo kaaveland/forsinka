@@ -2,6 +2,7 @@
 name = "forsinka"
 version = "0.0.27"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 description = "Finne forsinkede kollektivreiser i SIRI-et"
 
@@ -13,7 +14,7 @@ homepage = "https://github.com/kaaveland/forsinka"
 
 [dependencies]
 anyhow = "1.0.100"
-askama = "0.13"
+askama = "0.16"
 axum = { version = "0.8.6", features = ["http2"] }
 chrono = { version = "0.4.42", features = ["serde"] }
 chrono-tz = "0.10"
@@ -23,12 +24,12 @@ duckdb = { version = "1.4.1", features = ["parquet", "chrono", "json", "bundled"
 fxhash = "0.2.1"
 http = "1.3.1"
 ordered-float = "5.1.0"
-reqwest = { version = "0.12.24", default-features = false, features = ["json", "rustls-tls", "http2", "blocking", "charset", "deflate", "gzip", "zstd"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "rustls", "http2", "blocking", "charset", "deflate", "gzip", "zstd"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
 tokio = { version = "1.48.0", features = ["full"] }
 tower = { version = "0.5.2", features = ["timeout", "tokio", "tracing"] }
-tower-http = { version = "0.6.6", features = ["cors", "set-header", "fs"] }
+tower-http = { version = "0.7", features = ["cors", "set-header", "fs"] }
 tracing = "0.1.41"
 tracing-subscriber = { version = "0.3.20", features = ["env-filter"] }
 uuid = { version = "1.18.1", features = ["v4"] }

@@ -83,12 +83,17 @@ mod filters {
     use chrono::{DateTime, FixedOffset};
     use chrono_tz::Europe::Oslo;
 
-    pub fn format_time(dt: &DateTime<FixedOffset>) -> ::askama::Result<String> {
+    #[askama::filter_fn]
+    pub fn format_time(
+        dt: &DateTime<FixedOffset>,
+        _: &dyn askama::Values,
+    ) -> ::askama::Result<String> {
         let oslo_time = dt.with_timezone(&Oslo);
         Ok(oslo_time.format("%H:%M").to_string())
     }
 
-    pub fn format_delay(seconds: &i32) -> ::askama::Result<String> {
+    #[askama::filter_fn]
+    pub fn format_delay(seconds: &i32, _: &dyn askama::Values) -> ::askama::Result<String> {
         let minutes = seconds / 60;
         Ok(format!("{} min", minutes))
     }
